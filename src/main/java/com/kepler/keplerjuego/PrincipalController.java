@@ -17,12 +17,14 @@ public class PrincipalController {
     static int nivel;
     static int turno;
     static ResultadoDecision resultado;
+    static int erroresTotales;   // errores de toda la partida, para la pantalla final
 
     static void nuevaPartida() {
         planeta = new Planeta();
         niveles = new Nivel[]{new NivelUno(), new NivelDos(), new NivelTres()};
         nivel = 0;
         turno = 0;
+        erroresTotales = 0;
     }
 
     static void irA(Node nodo, String fxml) {
@@ -80,7 +82,10 @@ public class PrincipalController {
         planeta.modificarDinero(op.getCambioDinero());
         planeta.modificarSalud(op.getCambioSalud());
         planeta.modificarDefensa(op.getCambioDefensa());
-        if (op.esMala()) planeta.registrarError();
+        if (op.esMala()) {
+            planeta.registrarError();
+            erroresTotales++;
+        }
         planeta.recibirIngresoTurno();
         turno++;
 
